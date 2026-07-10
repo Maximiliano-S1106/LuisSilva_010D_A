@@ -6,8 +6,6 @@ juegos = {
     'G005': ['Mystic Farm', 'Switch', 'simulacion', 'E', False, 'GreenSeed'],
     'G006': ['Shadow Tactics', 'Xbox', 'estrategia', 'M', False, 'IronGate'],
 }
-
-
 inventario = {
     'G001': [9990, 7],
     'G002': [19990, 0],
@@ -15,45 +13,94 @@ inventario = {
     'G004': [14990, 5],
     'G005': [17990, 9],
     'G006': [39990, 2],
-    
 }
-
-
-def stock_plataforma(plataforma):
-    pass
-def buscar_codigo(codigo):
-    return codigo in juegos
-def agregar_juego(codigo, titulo, plataforma, genero, clasificacion, multiplayer, editor, precio, stock):
-    pass
-def eliminar_juego(codigo):
-    pass
-def actualizar():
-    pass
 def leer_opcion():
-    pass
-print("bienvenido")
-try:
-    print("1. Stock por plataforma")
-    print("2. Búsqueda de juegos por rango de precio")
-    print("3. Actualizar precio de juego")
-    print("4. Agregar juego ")
+    try:
+        op = int(input("Ingrese opcion: "))
+        return op
+    except:
+        print("Debe ingresar un numero")
+        return 0
+def stock_plataforma(plataforma):
+    plataforma = input("Ingrese plataforma: ")
+    total = 0
+    for codigo in juegos:
+
+        if juegos[codigo][1].lower() == plataforma.lower():
+            total = total + inventario[codigo][1]
+    print("Stock:",total)
+def busqueda_precio(p_min, p_max):
+    try:
+        p_min = int(input("Precio minimo: "))
+        p_max = int(input("Precio maximo: "))
+        lista = []
+        for codigo in inventario:
+            precio = inventario[codigo][0]
+            stock = inventario[codigo][1]
+            if precio >= p_min and precio <= p_max and stock > 0:
+
+                lista.append(juegos[codigo][0]+"-"+codigo)
+        print(lista)
+    except:
+        print("Debe ingresar valores enteros")
+def actualizar_precio():
+    codigo = input("Codigo: ")
+    if codigo in inventario:
+        nuevo = int(input("Nuevo precio: "))
+        inventario[codigo][0] = nuevo
+        print("Precio actualizado")
+    else:
+        print("Codigo no existe")
+def agregar_juego():
+    codigo = input("Codigo: ")
+    if codigo in juegos:
+        print("Codigo repetido")
+    else:
+        titulo = input("Titulo: ")
+        plataforma = input("Plataforma: ")
+        genero = input("Genero: ")
+        clasificacion = input("Clasificacion: ")
+        multi = input("Multiplayer s/n: ")
+        editor = input("Editor: ")
+        precio = int(input("Precio: "))
+        stock = int(input("Stock: "))
+        if multi == "s":
+            multi = True
+        else:
+            multi = False
+        juegos[codigo]=[titulo,plataforma,genero,clasificacion,multi,editor]
+        inventario[codigo]=[precio,stock]
+        print("Juego agregado")
+def eliminar_juego():
+    codigo = input("Codigo: ")
+    if codigo in juegos:
+        del juegos[codigo]
+        del inventario[codigo]
+        print("Juego eliminado")
+    else:
+        print("No existe")
+while opcion != 6:
+    print("")
+    print("1. Stock plataforma")
+    print("2. Buscar precio")
+    print("3. Actualizar precio")
+    print("4. Agregar juego")
     print("5. Eliminar juego")
     print("6. Salir")
-    op = input("ingrese la opcion deseada: ")
-    if op == "1":
-        stock_plataforma()
-    elif op == "2":
-        pass
-    elif op == "3":
-        pass
-    elif op == "4":
-        pass
-    elif op == "5":
-        pass
-    elif op == "6":
 
-        pass
+    opcion = leer_opcion()
+
+    if opcion == 1:
+        stock_plataforma()
+    elif opcion == 2:
+        busqueda_precio()
+    elif opcion == 3:
+        actualizar_precio()
+    elif opcion == 4:
+        agregar_juego()
+    elif opcion == 5:
+        eliminar_juego()
+    elif opcion == 6:
+        print("Programa finalizado")
     else:
-        print("opcion invalida")
-except ValueError:
-    print("opcion invalida")
+        print("Opcion invalida")
